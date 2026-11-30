@@ -1,0 +1,56 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { useAuth } from './hooks/useAuth'
+import { supabaseConfigure } from './lib/supabase'
+import { Accueil } from './pages/Accueil/Accueil'
+import { Connexion } from './pages/Connexion/Connexion'
+import { MaJournee } from './pages/MaJournee/MaJournee'
+import { Sante } from './pages/Sante/Sante'
+import { SportNutrition } from './pages/SportNutrition/SportNutrition'
+import { Travail } from './pages/Travail/Travail'
+
+export function App() {
+  const { session } = useAuth()
+
+  if (!supabaseConfigure) return <ConfigManquante />
+
+  // Session en cours de lecture : écran de chargement (évite un flash de l'écran de connexion)
+  if (session === undefined) {
+    return (
+      <div className="chargement">
+        <img src="/icon-180.png" alt="Chargement" />
+      </div>
+    )
+  }
+
+  if (!session) return <Connexion />
+
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Accueil />} />
+        <Route path="journee" element={<MaJournee />} />
+        <Route path="sport" element={<SportNutrition />} />
+        <Route path="sante" element={<Sante />} />
+        <Route path="travail" element={<Travail />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  )
+}
+
+function ConfigManquante() {
+  return (
+    <main className="connexion">
+      <div className="connexion-boite carte">
+        <h2 className="carte-titre" style={{ color: 'var(--rouge)' }}>
+          Configuration Supabase manquante
+        </h2>
+        <p className="carte-texte">
+          Renseigne <code>VITE_SUPABASE_URL</code> et <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> dans{' '}
+          <code>.env.local</code> (en local) ou dans les variables d’environnement Vercel, puis relance.
+        </p>
+      </div>
+    </main>
+  )
+}
