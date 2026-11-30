@@ -16,6 +16,7 @@
   --separateur: rgba(60, 60, 67, 0.14);
   --barre: rgba(249, 249, 251, 0.82);
   --champ: #f2f2f7;
+  --piste: rgba(120, 120, 128, 0.16); /* fond des anneaux et jauges */
 
   --rayon: 20px;
   --espace: 16px;
@@ -47,6 +48,7 @@
     --separateur: rgba(84, 84, 88, 0.5);
     --barre: rgba(22, 22, 24, 0.8);
     --champ: #2c2c2e;
+    --piste: rgba(120, 120, 128, 0.32);
   }
 }
 
