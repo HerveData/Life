@@ -4,6 +4,9 @@ import { useAuth } from './hooks/useAuth'
 import { supabaseConfigure } from './lib/supabase'
 import { Accueil } from './pages/Accueil/Accueil'
 import { Connexion } from './pages/Connexion/Connexion'
+import { EditionObjectif } from './pages/MaJournee/EditionObjectif'
+import { GestionObjectifs } from './pages/MaJournee/GestionObjectifs'
+import { Historique } from './pages/MaJournee/Historique'
 import { MaJournee } from './pages/MaJournee/MaJournee'
 import { Sante } from './pages/Sante/Sante'
 import { SportNutrition } from './pages/SportNutrition/SportNutrition'
@@ -30,6 +33,9 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<Accueil />} />
         <Route path="journee" element={<MaJournee />} />
+        <Route path="journee/historique" element={<Historique />} />
+        <Route path="journee/objectifs" element={<GestionObjectifs />} />
+        <Route path="journee/objectifs/:id" element={<EditionObjectif />} />
         <Route path="sport" element={<SportNutrition />} />
         <Route path="sante" element={<Sante />} />
         <Route path="travail" element={<Travail />} />
