@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Flame, Minus, Plus } from 'lucide-react'
+import { Flame, HeartPulse, Minus, Plus } from 'lucide-react'
 import { Checkbox } from '../../components/Checkbox'
 import { IconeObjectif } from '../../components/IconeObjectif'
 import { arrondir, formatNombre, pasIncrement } from '../../lib/objectifs'
@@ -63,6 +63,12 @@ export function LigneObjectif({
           </span>
           {detail && <span className="ligne-detail">{detail}</span>}
         </button>
+        {suivi?.auto && (
+          <span className="badge-sante" title="Valeur importée depuis Santé">
+            <HeartPulse size={14} aria-hidden />
+            <span className="sr-only">Importé depuis Santé</span>
+          </span>
+        )}
         {serie >= 2 && (
           <span className="serie" title={`Série de ${serie} jours`}>
             <Flame size={14} aria-hidden />

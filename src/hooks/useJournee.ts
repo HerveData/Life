@@ -79,6 +79,7 @@ export function useJournee(date: string) {
         valeur,
         cible_du_jour: cible,
         fait: estAtteint(o, valeur, cible),
+        auto: false,
       }
       setSuivis((m) => new Map(m).set(o.id, ligne))
       marquer(o.id, date, ligne.fait)
@@ -86,7 +87,8 @@ export function useJournee(date: string) {
       const { error } = await supabase
         .from('suivi_objectifs')
         .upsert(
-          { objectif_id: o.id, date, valeur, cible_du_jour: cible, fait: ligne.fait },
+          // auto: false → une saisie manuelle n'est plus marquée « Santé »
+          { objectif_id: o.id, date, valeur, cible_du_jour: cible, fait: ligne.fait, auto: false },
           { onConflict: 'objectif_id,date' },
         )
       if (error) {

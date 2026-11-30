@@ -12,7 +12,7 @@ export interface Objectif {
   unite: string | null
   /** Jours de la semaine concernés : 1 = lundi … 7 = dimanche. */
   jours: number[]
-  source_sante: 'pas' | 'musculation' | 'cardio' | null
+  source_sante: SourceSante | null
   ordre: number
   actif: boolean
   cree_le: string
@@ -26,6 +26,40 @@ export interface SuiviObjectif {
   valeur: number
   cible_du_jour: number
   fait: boolean
+  /** true si la valeur vient de l'import Santé (coche automatique). */
+  auto: boolean
+}
+
+export type SourceSante = 'pas' | 'musculation' | 'cardio'
+
+/** Une journée importée depuis l'app Santé (lecture seule dans l'app). */
+export interface SanteJour {
+  date: string
+  pas: number | null
+  kcal_actives: number | null
+  /** Nuit qui se termine ce jour-là. */
+  sommeil_min: number | null
+  /** 'HH:MM:SS' */
+  coucher: string | null
+  lever: string | null
+  fc_repos: number | null
+  vfc: number | null
+  kcal_conso: number | null
+  proteines: number | null
+  glucides: number | null
+  lipides: number | null
+  poids: number | null
+  importe_le: string
+}
+
+export interface Entrainement {
+  id: string
+  date: string
+  type: string
+  categorie: 'musculation' | 'cardio' | 'autre'
+  duree_min: number | null
+  kcal: number | null
+  fc_moy: number | null
 }
 
 export interface Journal {

@@ -1,11 +1,12 @@
-import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
+import { CalendarDays, ChevronDown, SlidersHorizontal } from 'lucide-react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/Card'
+import { NavigationJour } from '../../components/NavigationJour'
 import { PageHeader } from '../../components/PageHeader'
 import { ProgressRing } from '../../components/ProgressRing'
 import { useAujourdhui } from '../../hooks/useAujourdhui'
 import { useJournee } from '../../hooks/useJournee'
-import { ajouterJours, dateLongue, libelleJour } from '../../lib/dates'
+import { libelleJour } from '../../lib/dates'
 import { serieActuelle } from '../../lib/objectifs'
 import type { Objectif } from '../../types/db'
 import { LigneObjectif } from './LigneObjectif'
@@ -57,21 +58,7 @@ export function MaJournee() {
         }
       />
 
-      <nav className="navigation-jour" aria-label="Changer de jour">
-        <button type="button" className="bouton-icone" onClick={() => allerA(ajouterJours(date, -1))} aria-label="Jour précédent">
-          <ChevronLeft size={24} />
-        </button>
-        <span className="navigation-jour-date">{dateLongue(date)}</span>
-        <button
-          type="button"
-          className="bouton-icone"
-          onClick={() => allerA(ajouterJours(date, 1))}
-          disabled={date >= auj}
-          aria-label="Jour suivant"
-        >
-          <ChevronRight size={24} />
-        </button>
-      </nav>
+      <NavigationJour date={date} max={auj} onChange={allerA} />
 
       {j.erreur && (
         <Card>

@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { ChevronRight, CircleCheck, Flame, ListChecks, LogOut, UserRound } from 'lucide-react'
+import { ChevronRight, CircleCheck, Flame, HeartPulse, ListChecks, LogOut, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { PageHeader } from '../../components/PageHeader'
@@ -7,9 +7,47 @@ import { ProgressRing } from '../../components/ProgressRing'
 import { useAuth } from '../../hooks/useAuth'
 import { useAujourdhui } from '../../hooks/useAujourdhui'
 import { useJournee } from '../../hooks/useJournee'
-import { dateLongue, salutation } from '../../lib/dates'
+import { useDerniereSante } from '../../hooks/useSante'
+import { dateLongue, libelleJour, salutation } from '../../lib/dates'
 import { IconeObjectif } from '../../components/IconeObjectif'
-import { serieActuelle } from '../../lib/objectifs'
+import { formatNombre, serieActuelle } from '../../lib/objectifs'
+import { dureeSommeil } from '../../lib/sante'
+
+/** Sommeil, pas et calories de la dernière journée importée. */
+function ResumeSante({ auj }: { auj: string }) {
+  const { sante, chargement } = useDerniereSante(auj)
+  const style = { '--accent': 'var(--bleu)' } as CSSProperties
+
+  return (
+    <Link to="/sante" className="carte carte-lien" style={style}>
+      <h2 className="carte-titre">
+        <HeartPulse size={18} aria-hidden /> Santé
+        {sante && sante.date !== auj && <span className="carte-titre-note">{libelleJour(sante.date, auj)}</span>}
+        <ChevronRight size={18} aria-hidden className="carte-lien-chevron" />
+      </h2>
+      {chargement ? (
+        <p className="carte-texte">Chargement…</p>
+      ) : !sante ? (
+        <p className="carte-texte">Pas encore de données importées.</p>
+      ) : (
+        <div className="trois-chiffres">
+          <div>
+            <p className="chiffre-moyen">{sante.sommeil_min === null ? '—' : dureeSommeil(sante.sommeil_min)}</p>
+            <p className="carte-texte">Sommeil</p>
+          </div>
+          <div>
+            <p className="chiffre-moyen">{sante.pas === null ? '—' : formatNombre(sante.pas)}</p>
+            <p className="carte-texte">Pas</p>
+          </div>
+          <div>
+            <p className="chiffre-moyen">{sante.kcal_actives === null ? '—' : formatNombre(Math.round(sante.kcal_actives))}</p>
+            <p className="carte-texte">kcal actives</p>
+          </div>
+        </div>
+      )}
+    </Link>
+  )
+}
 
 export function Accueil() {
   const { session, seDeconnecter } = useAuth()
@@ -73,6 +111,8 @@ export function Accueil() {
           </div>
         )}
       </Link>
+
+      <ResumeSante auj={auj} />
 
       <Card titre="Séries en cours" icone={Flame} accent="var(--orange)">
         {series.length === 0 ? (

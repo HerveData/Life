@@ -5,7 +5,7 @@ import { aujourdhui } from '../lib/dates'
 import { estAtteint } from '../lib/objectifs'
 import type { Objectif } from '../types/db'
 
-export type ChampsObjectif = Pick<Objectif, 'nom' | 'icone' | 'type' | 'cible' | 'unite' | 'jours'>
+export type ChampsObjectif = Pick<Objectif, 'nom' | 'icone' | 'type' | 'cible' | 'unite' | 'jours' | 'source_sante'>
 
 async function lireObjectifs(): Promise<Objectif[]> {
   const { data, error } = await supabase.from('objectifs').select('*').order('ordre').order('cree_le')

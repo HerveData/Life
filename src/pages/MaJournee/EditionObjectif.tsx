@@ -6,9 +6,30 @@ import { PageHeader } from '../../components/PageHeader'
 import { useObjectifs, type ChampsObjectif } from '../../hooks/useObjectifs'
 import { INITIALES_JOURS } from '../../lib/dates'
 import { ICONES } from '../../lib/icones'
-import type { Objectif } from '../../types/db'
+import type { Objectif, SourceSante } from '../../types/db'
 
-const VIDE: ChampsObjectif = { nom: '', icone: 'circle-check', type: 'case', cible: 1, unite: null, jours: [1, 2, 3, 4, 5, 6, 7] }
+const VIDE: ChampsObjectif = {
+  nom: '',
+  icone: 'circle-check',
+  type: 'case',
+  cible: 1,
+  unite: null,
+  jours: [1, 2, 3, 4, 5, 6, 7],
+  source_sante: null,
+}
+
+/** Validations automatiques possibles selon le type d'objectif. */
+const SOURCES: Record<'case' | 'valeur', [SourceSante | null, string][]> = {
+  case: [
+    [null, 'Aucune (saisie)'],
+    ['musculation', 'Séance de musculation'],
+    ['cardio', 'Séance de cardio'],
+  ],
+  valeur: [
+    [null, 'Aucune (saisie)'],
+    ['pas', 'Nombre de pas'],
+  ],
+}
 
 /** Ajout (/journee/objectifs/nouveau) ou modification d'un objectif. */
 export function EditionObjectif() {
@@ -49,6 +70,7 @@ function Formulaire({ objectif, gestion }: { objectif?: Objectif; gestion: Retur
           cible: objectif.cible,
           unite: objectif.unite,
           jours: objectif.jours,
+          source_sante: objectif.source_sante,
         }
       : VIDE,
   )
@@ -142,7 +164,7 @@ function Formulaire({ objectif, gestion }: { objectif?: Objectif; gestion: Retur
                   role="radio"
                   aria-checked={champs.type === type}
                   className={`segment${champs.type === type ? ' actif' : ''}`}
-                  onClick={() => !objectif && maj({ type })}
+                  onClick={() => !objectif && maj({ type, source_sante: null })}
                   disabled={Boolean(objectif) && champs.type !== type}
                 >
                   {libelle}
@@ -179,6 +201,32 @@ function Formulaire({ objectif, gestion }: { objectif?: Objectif; gestion: Retur
           </>
         )}
       </Card>
+
+      {champs.type !== 'texte' && (
+        <Card titre="Validation automatique" accent="var(--bleu)">
+          <div className="choix-liste" role="radiogroup" aria-label="Validation automatique">
+            {SOURCES[champs.type].map(([source, libelle]) => (
+              <button
+                key={source ?? 'aucune'}
+                type="button"
+                role="radio"
+                aria-checked={champs.source_sante === source}
+                className={`choix-ligne${champs.source_sante === source ? ' actif' : ''}`}
+                onClick={() => maj({ source_sante: source })}
+              >
+                {libelle}
+              </button>
+            ))}
+          </div>
+          <p className="aide">
+            {champs.source_sante === 'pas'
+              ? 'La valeur est remplacée par les pas importés de Santé, et cochée si la cible est atteinte.'
+              : champs.source_sante
+                ? 'Cochée automatiquement si un entraînement de ce type est importé de Santé. Tu peux toujours cocher à la main.'
+                : 'Cochée uniquement à la main.'}
+          </p>
+        </Card>
+      )}
 
       <Card titre="Jours" accent="var(--vert)">
         <div className="jours" role="group" aria-label="Jours de la semaine">
