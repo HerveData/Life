@@ -116,6 +116,19 @@ Fonctionnement du raccourci :
 4. Envoi par « Obtenir le contenu de l'URL » (POST) vers une fonction Supabase, avec une clé secrète.
 5. Un bouton « Synchroniser » dans l'app peut aussi lancer le raccourci à la demande.
 
+**Dédoublonnage** : l'iPhone et l'Apple Watch enregistrent tous les deux les pas et les calories actives. Raccourcis additionne les deux sources (test réel : montre 5 401 + iPhone 5 077 = 10 478, compté en double). Le raccourci enverra donc pour ces deux mesures les valeurs heure par heure et par source (watch / iphone). L'Edge Function garde, pour chaque heure, le maximum entre les deux sources, puis additionne les heures. Les autres données (sommeil, fréquence cardiaque, VFC, entraînements, nutrition VirtualFood, poids) arrivent en valeurs journalières simples.
+
+Règles de l'import :
+
+- À chaque exécution, le raccourci envoie la veille **et** le jour même. L'import fait un upsert par date : un nouvel envoi remplace entièrement l'ancien pour cette date (une donnée absente du JSON devient vide, et la liste des entraînements est remplacée).
+- Authentification par une clé secrète dans l'en-tête `x-cle-sante`. La clé est stockée dans les secrets Supabase, jamais dans le front ni dans Git.
+- Le sommeil est rattaché au jour du réveil (la nuit du 30 novembre au 1er décembre compte pour le 1er décembre).
+- Coche automatique, faite par la base au moment de l'import :
+  - objectif lié aux pas : la valeur prend le total importé, et l'objectif est coché si elle atteint la cible du jour ;
+  - « Séance à la salle » : cochée si un entraînement de type musculation (force, renforcement, fonctionnel, crossfit…) est importé ce jour-là ;
+  - « Séance cardio » : cochée si un entraînement de type course, vélo, natation, rameur, elliptique, HIIT, randonnée… est importé ce jour-là ;
+  - l'import ne décoche jamais une séance cochée à la main.
+
 ## 6. Architecture technique et modèle de données
 
 Trois briques : la web app sur iPhone et iPad, une base Supabase (PostgreSQL) en ligne, et le raccourci iOS qui alimente la base avec les données Santé.
