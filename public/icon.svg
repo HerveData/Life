@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F5EFE3"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#FFF0B3"/>
+      <stop offset="0.28" stop-color="#F3C94B"/>
+      <stop offset="0.55" stop-color="#D9A522"/>
+      <stop offset="0.8" stop-color="#B9831A"/>
+      <stop offset="1" stop-color="#8E6112"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE48A"/>
+      <stop offset="1" stop-color="#D19A1E"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#9A6B10" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Cœur -->
+  <g filter="url(#shadow)">
+    <path d="M500 808 C 310 684 206 574 206 440 C 206 338 284 260 382 260 C 438 260 478 288 500 334 C 522 288 562 260 618 260 C 716 260 794 338 794 440 C 794 574 690 684 500 808 Z" fill="url(#gold)"/>
+  </g>
+  <!-- Reflet métallique -->
+  <path d="M500 808 C 310 684 206 574 206 440 C 206 338 284 260 382 260 C 438 260 478 288 500 334 C 522 288 562 260 618 260 C 716 260 794 338 794 440 C 794 574 690 684 500 808 Z" fill="url(#sheen)"/>
+  <path d="M300 412 C 304 356 342 318 394 312" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- Éclats -->
+  <path d="M836 148 L 858.2 199.8 L 910 222 L 858.2 244.2 L 836 296 L 813.8 244.2 L 762 222 L 813.8 199.8 Z" fill="url(#spark)"/>
+  <path d="M912 372 L 924.0 400.0 L 952 412 L 924.0 424.0 L 912 452 L 900.0 424.0 L 872 412 L 900.0 400.0 Z" fill="url(#spark)"/>
+  <path d="M700 122 L 707.8 140.2 L 726 148 L 707.8 155.8 L 700 174 L 692.2 155.8 L 674 148 L 692.2 140.2 Z" fill="url(#spark)" opacity="0.85"/>
+</svg>

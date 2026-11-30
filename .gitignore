@@ -1,0 +1,29 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dépendances et build
+node_modules
+dist
+dist-ssr
+dev-dist
+
+# Secrets : ne jamais committer
+*.local
+.env
+.env.*
+!.env.example
+
+# Vercel / Supabase local
+.vercel
+supabase/.temp
+supabase/.branches
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.sw?
