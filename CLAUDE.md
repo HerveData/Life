@@ -23,7 +23,9 @@ L'utilisateur est étudiant en M1 MIAGE. Il connaît les bases du développement
 
 - **Pas d'accès direct à HealthKit.** Les données Santé (pas, sommeil, fréquence cardiaque, entraînements, nutrition VirtualFood) arrivent chaque soir via un raccourci iOS qui fait un POST JSON vers une Edge Function Supabase. L'app lit seulement la base.
 - **Les objectifs quotidiens sont des données, pas du code.** On les ajoute, modifie et retire depuis l'app. Ne jamais supprimer un objectif : passer `actif = false`. La cible est recopiée chaque jour dans `suivi_objectifs.cible_du_jour` pour garder un historique juste.
-- **Un import Santé en double pour la même date remplace l'ancien** (upsert sur la date).
+- **Un import Santé en double pour la même date remplace l'ancien** (upsert sur la date). Le raccourci envoie la veille et le jour même à chaque exécution.
+- **Pas et calories actives : dédoublonnage iPhone / Apple Watch** (cahier des charges §5). Valeurs horaires par source, maximum par heure, puis somme. Logique dans `supabase/functions/import-sante/index.ts` (`totalParJour`).
+- **Import Santé** : Edge Function `import-sante`, JWT désactivé, authentifiée par l'en-tête `x-cle-sante`. Secrets Supabase : `IMPORT_SANTE_CLE`, `IMPORT_SANTE_USER_ID`. Elle appelle la fonction SQL `importer_sante()` (réservée à `service_role`), qui remplit `sante_jour` et `entrainements` puis coche les objectifs (`cocher_objectifs_sante()`). L'app ne fait que lire ces deux tables.
 - **Sécurité** : RLS activé sur toutes les tables (chaque ligne liée à `user_id = auth.uid()`). Ne jamais mettre la clé `service_role` dans le front ni dans Git. Les secrets vont dans `.env.local` (ignoré par Git) et dans les variables d'environnement de Vercel.
 - **Mobile d'abord** : interface pensée pour iPhone en portrait, boutons d'au moins 44 px, respect des safe areas (`env(safe-area-inset-*)`), `apple-mobile-web-app-capable`, `display: standalone`.
 - **Connexion par e-mail + mot de passe, pas de lien magique** : sur iOS, le lien du mail s'ouvre dans Safari, pas dans la PWA installée (stockage séparé). Compte unique créé dans le tableau de bord Supabase, inscriptions désactivées.
@@ -74,6 +76,10 @@ Le projet avance par lots (section 8 du cahier des charges). Mets à jour cette 
   - La chose notable est un objectif de type `texte` : le texte va dans `journal.chose_notable` et la coche dans `suivi_objectifs`.
   - Limites connues : pas de coche automatique Santé (lot 3), pas de saisie hors ligne avec synchronisation (à prévoir), retour haptique seulement sur iOS 18 ou plus.
 - [ ] Lot 3 — Import Santé
+  - Code terminé (01/12/2026). Migration `20261201120000_import_sante.sql` : `sante_jour`, `entrainements` (colonne `categorie` calculée : musculation / cardio / autre), `suivi_objectifs.auto`, fonctions `importer_sante` et `cocher_objectifs_sante` (fuseau `Europe/Paris`).
+  - Coche auto côté base : la valeur des pas remplace la saisie ; salle et cardio sont cochés si un entraînement de la bonne catégorie existe, jamais décochés. Badge cœur bleu sur les objectifs cochés par Santé ; la validation automatique se choisit dans le formulaire d'objectif.
+  - Onglet Santé (`/sante?date=`) : sommeil, FC au repos, VFC, poids avec mini-courbe sur 90 jours, bouton Synchroniser (`shortcuts://run-shortcut?name=Life Santé`). Résumé santé sur l'Accueil.
+  - Reste à faire : exécuter la migration, déployer la fonction et ses secrets, construire le raccourci, tester sur iPhone, cocher le lot.
 - [ ] Lot 4 — Statistiques
 - [ ] Lot 5 — Sport & Nutrition
 - [ ] Lot 6 — Travail
