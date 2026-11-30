@@ -120,13 +120,26 @@ Fonctionnement du raccourci :
 
 Règles de l'import :
 
-- À chaque exécution, le raccourci envoie la veille **et** le jour même. L'import fait un upsert par date : un nouvel envoi remplace entièrement l'ancien pour cette date (une donnée absente du JSON devient vide, et la liste des entraînements est remplacée).
+Format du JSON : chaque mesure est un dictionnaire, sans liste imbriquée, pour être facile à construire dans Raccourcis (exemple complet dans `supabase/functions/import-sante/exemple.json`).
+
+| Clé | Format | Contenu |
+| --- | --- | --- |
+| `pas`, `kcal_actives` | `{ "watch": { "AAAA-MM-JJ HH": valeur }, "iphone": { … } }` | Valeurs horaires par source |
+| `kcal_conso`, `proteines`, `glucides`, `lipides`, `fc_repos`, `vfc`, `poids` | `{ "AAAA-MM-JJ": valeur }` | Valeur du jour |
+| `sommeil` | `{ "AAAA-MM-JJ": minutes }` | Durée de la nuit |
+| `entrainements` | `{ "AAAA-MM-JJ HH:mm": "type" }` | Un entraînement par clé (heure de début) |
+
+Règles de l'import :
+
+- À chaque exécution, le raccourci envoie la veille **et** le jour même. L'import fait un upsert par date : un nouvel envoi remplace entièrement l'ancien pour cette date (une mesure absente pour cette date devient vide, et la liste des entraînements est remplacée).
+- Toute clé absente, vide ou illisible est ignorée sans erreur. Les nombres peuvent arriver en texte (« 74,2 »).
 - Authentification par une clé secrète dans l'en-tête `x-cle-sante`. La clé est stockée dans les secrets Supabase, jamais dans le front ni dans Git.
-- Le sommeil est rattaché au jour du réveil (la nuit du 30 novembre au 1er décembre compte pour le 1er décembre).
+- Le sommeil est rattaché au jour du réveil (la nuit du 30 novembre au 1er décembre compte pour le 1er décembre). Les heures de coucher et de lever sont laissées de côté pour l'instant.
 - Coche automatique, faite par la base au moment de l'import :
   - objectif lié aux pas : la valeur prend le total importé, et l'objectif est coché si elle atteint la cible du jour ;
-  - « Séance à la salle » : cochée si un entraînement de type musculation (force, renforcement, fonctionnel, crossfit…) est importé ce jour-là ;
-  - « Séance cardio » : cochée si un entraînement de type course, vélo, natation, rameur, elliptique, HIIT, randonnée… est importé ce jour-là ;
+  - « Séance à la salle » : cochée si le type d'un entraînement du jour contient « Musculation » ;
+  - « Séance cardio » : cochée si le type d'un entraînement du jour contient course, vélo, marche, elliptique, rameur ou natation ;
+  - la comparaison ignore les majuscules ;
   - l'import ne décoche jamais une séance cochée à la main.
 
 ## 6. Architecture technique et modèle de données
