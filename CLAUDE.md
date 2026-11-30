@@ -68,6 +68,11 @@ Le projet avance par lots (section 8 du cahier des charges). Mets à jour cette 
   - Vite 8 + React 19 + TS 7, `vite-plugin-pwa`, 5 onglets (`/`, `/journee`, `/sport`, `/sante`, `/travail`), écran de connexion, `AuthProvider` + `useAuth`, `vercel.json` (réécriture SPA).
   - Déployé sur Vercel (push sur `main`), compte Supabase unique, inscriptions fermées. Installé et validé sur iPhone (30/11/2026).
 - [ ] Lot 2 — Ma journée
+  - Code terminé (30/11/2026). Migration `20261130120000_ma_journee.sql` : tables `objectifs` (+ colonne `retire_le`), `suivi_objectifs`, `journal`, RLS, pas de DELETE sur `objectifs`, 7 objectifs de départ.
+  - Routes : `/journee?date=YYYY-MM-DD` (checklist, humeur/énergie, navigation entre jours), `/journee/historique` (heatmap 26 semaines, détail d'un jour, recherche), `/journee/objectifs` et `/journee/objectifs/:id|nouveau` (gestion + stats).
+  - Règles de calcul dans `src/lib/objectifs.ts` : un objectif compte un jour s'il était prévu (bon jour de semaine, entre `cree_le` et `retire_le`) ou fait en bonus ; un jour non prévu ou la journée en cours ne cassent pas une série ; taux de réussite sur 30 jours. Les lignes de suivi sont créées à la première saisie (la cible est alors recopiée).
+  - La chose notable est un objectif de type `texte` : le texte va dans `journal.chose_notable` et la coche dans `suivi_objectifs`.
+  - Reste à faire : exécuter la migration dans Supabase, tester sur iPhone, cocher le lot.
 - [ ] Lot 3 — Import Santé
 - [ ] Lot 4 — Statistiques
 - [ ] Lot 5 — Sport & Nutrition
