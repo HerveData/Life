@@ -64,9 +64,9 @@ supabase/
 
 Le projet avance par lots (section 8 du cahier des charges). Mets à jour cette section à la fin de chaque lot.
 
-- [ ] Lot 1 — Socle : projet PWA, installation sur l'écran d'accueil, navigation par onglets, connexion Supabase, compte utilisateur
-  - Code terminé (30/11/2026) : Vite 8 + React 19 + TS 7, `vite-plugin-pwa`, 5 onglets (`/`, `/journee`, `/sport`, `/sante`, `/travail`), écran de connexion, `AuthProvider` + `useAuth`, `vercel.json` (réécriture SPA). Pas encore de table SQL : elles arrivent avec les lots qui les utilisent.
-  - Reste à faire : projet Supabase + compte, dépôt GitHub, déploiement Vercel, test d'installation sur iPhone. Cocher le lot ensuite.
+- [x] Lot 1 — Socle : projet PWA, installation sur l'écran d'accueil, navigation par onglets, connexion Supabase, compte utilisateur
+  - Vite 8 + React 19 + TS 7, `vite-plugin-pwa`, 5 onglets (`/`, `/journee`, `/sport`, `/sante`, `/travail`), écran de connexion, `AuthProvider` + `useAuth`, `vercel.json` (réécriture SPA).
+  - Déployé sur Vercel (push sur `main`), compte Supabase unique, inscriptions fermées. Installé et validé sur iPhone (30/11/2026).
 - [ ] Lot 2 — Ma journée
 - [ ] Lot 3 — Import Santé
 - [ ] Lot 4 — Statistiques
@@ -74,4 +74,4 @@ Le projet avance par lots (section 8 du cahier des charges). Mets à jour cette 
 - [ ] Lot 6 — Travail
 - [ ] Lot 7 — Finitions
 
-**Lot en cours : Lot 1.**
+**Lot en cours : Lot 2.**
