@@ -23,38 +23,16 @@
       "2026-11-30 08": 60
     }
   },
-  "jours": [
-    {
-      "date": "2026-11-30",
-      "sommeil_min": 418,
-      "coucher": "23:55",
-      "lever": "06:53",
-      "fc_repos": 56,
-      "vfc": 47.2,
-      "kcal_conso": 2240,
-      "proteines": 138,
-      "glucides": 251,
-      "lipides": 72,
-      "poids": 74.6,
-      "entrainements": [
-        { "type": "Musculation traditionnelle", "duree_min": 62, "kcal": 310, "fc_moy": 118 }
-      ]
-    },
-    {
-      "date": "2026-12-01",
-      "sommeil_min": 445,
-      "coucher": "23:20",
-      "lever": "06:45",
-      "fc_repos": 54,
-      "vfc": 51,
-      "kcal_conso": 980,
-      "proteines": 64,
-      "glucides": 110,
-      "lipides": 31,
-      "poids": null,
-      "entrainements": [
-        { "type": "Course à pied en extérieur", "duree_min": 31, "kcal": 290, "fc_moy": 152 }
-      ]
-    }
-  ]
+  "kcal_conso": { "2026-11-30": 2240, "2026-12-01": 980 },
+  "proteines": { "2026-11-30": 138, "2026-12-01": 64 },
+  "glucides": { "2026-11-30": 251, "2026-12-01": 110 },
+  "lipides": { "2026-11-30": 72, "2026-12-01": 31 },
+  "fc_repos": { "2026-11-30": 56, "2026-12-01": 54 },
+  "vfc": { "2026-11-30": 47.2, "2026-12-01": 51 },
+  "poids": { "2026-11-30": 74.6 },
+  "sommeil": { "2026-11-30": 418, "2026-12-01": 445 },
+  "entrainements": {
+    "2026-11-30 18:05": "Musculation",
+    "2026-12-01 07:10": "Course à pied"
+  }
 }
