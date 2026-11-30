@@ -65,9 +65,11 @@ export function Sante() {
             ) : (
               <>
                 <p className="chiffre">{dureeSommeil(sante.sommeil_min)}</p>
-                <p className="carte-texte">
-                  Coucher {heureCourte(sante.coucher)} · Lever {heureCourte(sante.lever)}
-                </p>
+                {(sante.coucher || sante.lever) && (
+                  <p className="carte-texte">
+                    Coucher {heureCourte(sante.coucher)} · Lever {heureCourte(sante.lever)}
+                  </p>
+                )}
               </>
             )}
           </Card>
