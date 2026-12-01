@@ -45,3 +45,12 @@ Coche chaque case une fois l'action faite. Pour exécuter un fichier SQL : Supab
 
 - [ ] **Valider le lot 3 sur l'iPhone** : après un vrai import, vérifier l'onglet Santé, le badge cœur bleu
   sur Pas / Salle / Cardio dans Ma journée, et la carte Santé de l'Accueil.
+
+## Lot 4 — Statistiques
+
+Aucune action SQL. Déjà déployé.
+
+- [ ] **Valider sur l'iPhone** : Accueil → carte **Statistiques**. Vérifier les 4 périodes (7 j, 30 j, 6 mois,
+  1 an), toucher une barre ou une courbe pour voir l'infobulle, ouvrir « Voir les valeurs », et contrôler la
+  lisibilité en mode sombre. Les cartes marquées « Exemple » affichent des valeurs fictives tant qu'il n'y a pas
+  de vraies données sur la période (normal avant les premiers imports Santé).

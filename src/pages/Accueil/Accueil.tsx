@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { ChevronRight, CircleCheck, Flame, HeartPulse, ListChecks, LogOut, UserRound } from 'lucide-react'
+import { ChartColumn, ChevronRight, CircleCheck, Flame, HeartPulse, ListChecks, LogOut, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { PageHeader } from '../../components/PageHeader'
@@ -130,6 +130,14 @@ export function Accueil() {
           </ul>
         )}
       </Card>
+
+      <Link to="/stats" className="carte carte-lien" style={{ '--accent': 'var(--or)' } as CSSProperties}>
+        <h2 className="carte-titre">
+          <ChartColumn size={18} aria-hidden /> Statistiques
+          <ChevronRight size={18} aria-hidden className="carte-lien-chevron" />
+        </h2>
+        <p className="carte-texte">Objectifs, pas, sommeil, calories, poids et humeur sur 7 j, 30 j, 6 mois ou 1 an.</p>
+      </Link>
 
       <Card titre="Compte" icone={UserRound} accent="var(--or)">
         <p className="carte-texte" style={{ marginBottom: 12 }}>

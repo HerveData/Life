@@ -1,3 +1,4 @@
+import { lazy, Suspense, type ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { useAuth } from './hooks/useAuth'
@@ -11,6 +12,13 @@ import { MaJournee } from './pages/MaJournee/MaJournee'
 import { Sante } from './pages/Sante/Sante'
 import { SportNutrition } from './pages/SportNutrition/SportNutrition'
 import { Travail } from './pages/Travail/Travail'
+
+// Pages avec graphiques (Recharts, ~100 kB) : chargées seulement à l'ouverture.
+const Statistiques = lazy(() => import('./pages/Statistiques/Statistiques').then((m) => ({ default: m.Statistiques })))
+
+function Differe({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<p className="carte carte-texte">Chargement…</p>}>{children}</Suspense>
+}
 
 export function App() {
   const { session } = useAuth()
@@ -39,6 +47,14 @@ export function App() {
         <Route path="sport" element={<SportNutrition />} />
         <Route path="sante" element={<Sante />} />
         <Route path="travail" element={<Travail />} />
+        <Route
+          path="stats"
+          element={
+            <Differe>
+              <Statistiques />
+            </Differe>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

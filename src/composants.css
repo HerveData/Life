@@ -792,3 +792,145 @@ mark {
   box-shadow: inset 0 0 0 2px var(--bleu);
   font-weight: 600;
 }
+
+/* ===================================================================
+   Lot 4 — Statistiques
+   =================================================================== */
+
+.segments-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.carte .pastille-exemple,
+.pastille-exemple {
+  float: right;
+  --accent: var(--texte-2);
+}
+
+.bandeau-info {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.bandeau-info svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--bleu);
+}
+
+.graphique {
+  margin-top: 12px;
+}
+
+.graphique svg {
+  overflow: visible;
+}
+
+/* Recharts : pas de contour bleu au toucher */
+.graphique .recharts-wrapper,
+.graphique .recharts-surface,
+.graphique svg:focus {
+  outline: none;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--texte-2);
+}
+
+.legende li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pastille-serie {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.infobulle {
+  min-width: 120px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--carte);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  border: 0.5px solid var(--separateur);
+  font-size: 13px;
+}
+
+.infobulle-titre {
+  margin: 0 0 4px;
+  color: var(--texte-2);
+}
+
+.infobulle-titre::first-letter {
+  text-transform: uppercase;
+}
+
+.infobulle-ligne {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.infobulle-ligne strong {
+  margin-left: auto;
+  padding-left: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau-graphique {
+  margin-top: 6px;
+}
+
+.tableau-graphique summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--texte-2);
+  cursor: pointer;
+}
+
+.tableau-defilant {
+  max-height: 260px;
+  overflow: auto;
+}
+
+.tableau-defilant table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau-defilant th,
+.tableau-defilant td {
+  padding: 6px 4px;
+  text-align: right;
+  border-bottom: 0.5px solid var(--separateur);
+  white-space: nowrap;
+}
+
+.tableau-defilant th[scope='row'],
+.tableau-defilant thead th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.tableau-defilant thead th {
+  color: var(--texte-2);
+  font-weight: 500;
+}

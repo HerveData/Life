@@ -82,6 +82,11 @@ Le projet avance par lots (section 8 du cahier des charges). Mets à jour cette 
   - Onglet Santé (`/sante?date=`) : sommeil, FC au repos, VFC, poids avec mini-courbe sur 90 jours, bouton Synchroniser (`shortcuts://run-shortcut?name=Life Santé`). Résumé santé sur l'Accueil.
   - Reste à faire : exécuter la migration, déployer la fonction et ses secrets, construire le raccourci, tester sur iPhone, cocher le lot.
 - [ ] Lot 4 — Statistiques
+  - Code terminé et déployé (01/12/2026), à valider sur iPhone. Page `/stats?periode=7j|30j|6m|1an` (lien depuis l'Accueil), chargée à la demande (`React.lazy`, Recharts dans un fichier séparé).
+  - Cartes : objectifs atteints, pas (ligne de l'objectif), sommeil, calories (consommées / actives), poids, humeur et énergie, croisements sommeil × humeur (par tranche de sommeil) et sport × énergie. Points journaliers en 7 j / 30 j, moyennes hebdomadaires en 6 mois / 1 an.
+  - Composant commun `src/components/Graphique.tsx` : une seule échelle verticale (jamais deux axes), barres arrondies, courbes de 2 px, infobulle, légende dès 2 séries, tableau des valeurs dépliable. Couleurs des graphiques `--g-vert`, `--g-orange`, `--g-bleu`, `--g-violet` (validées contraste et daltonisme, clair et sombre).
+  - Données d'exemple (`src/lib/exemple.ts`, déterministes) : chaque famille (objectifs, Santé, journal) bascule sur l'exemple si elle n'a aucune vraie donnée sur la période, avec une pastille « Exemple » sur la carte.
+  - Bilan hebdomadaire du dimanche : prévu au lot 7.
 - [ ] Lot 5 — Sport & Nutrition
 - [ ] Lot 6 — Travail
 - [ ] Lot 7 — Finitions

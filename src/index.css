@@ -18,6 +18,13 @@
   --champ: #f2f2f7;
   --piste: rgba(120, 120, 128, 0.16); /* fond des anneaux et jauges */
 
+  /* Couleurs des graphiques : variantes des accents validées (contraste ≥ 3:1,
+     séparation daltonisme) avec le validateur de palette, en clair et en sombre */
+  --g-vert: #2a9d48;
+  --g-orange: #c76a00;
+  --g-bleu: #007aff;
+  --g-violet: #af52de;
+
   --rayon: 20px;
   --espace: 16px;
   --barre-onglets: 56px;
@@ -49,6 +56,11 @@
     --barre: rgba(22, 22, 24, 0.8);
     --champ: #2c2c2e;
     --piste: rgba(120, 120, 128, 0.32);
+
+    --g-vert: #26a947;
+    --g-orange: #d97f00;
+    --g-bleu: #0a84ff;
+    --g-violet: #bf5af2;
   }
 }
 

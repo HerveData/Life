@@ -1,39 +1,7 @@
-import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
-import { messageErreur } from '../lib/requetes'
 import { ajouterJours } from '../lib/dates'
 import type { Entrainement, SanteJour } from '../types/db'
-
-interface Etat<T> {
-  donnees: T | undefined // undefined = chargement
-  erreur: string | null
-}
-
-/** Exécute une requête quand `cle` change, en ignorant les réponses périmées. */
-function useRequete<T>(cle: string, lire: () => Promise<T>): Etat<T> & { cle: string | null } {
-  const [etat, setEtat] = useState<Etat<T> & { cle: string | null }>({ donnees: undefined, erreur: null, cle: null })
-
-  useEffect(() => {
-    let annule = false
-    const appliquer = () =>
-      lire()
-        .then((donnees) => !annule && setEtat({ donnees, erreur: null, cle }))
-        .catch((e) => !annule && setEtat({ donnees: undefined, erreur: messageErreur(e), cle }))
-    appliquer()
-    // Nouvel import possible pendant que l'app était en arrière-plan
-    const auRetour = () => document.visibilityState === 'visible' && appliquer()
-    document.addEventListener('visibilitychange', auRetour)
-    return () => {
-      annule = true
-      document.removeEventListener('visibilitychange', auRetour)
-    }
-    // `lire` dépend uniquement de `cle`
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cle])
-
-  // Données d'une ancienne clé = encore en chargement
-  return etat.cle === cle ? etat : { donnees: undefined, erreur: null, cle: null }
-}
+import { useRequete } from './useRequete'
 
 /** Données Santé et entraînements d'un jour. */
 export function useSanteJour(date: string) {
