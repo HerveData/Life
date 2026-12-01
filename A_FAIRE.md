@@ -34,10 +34,12 @@ Coche chaque case une fois l'action faite. Pour exécuter un fichier SQL : Supab
 
 - [ ] **Tester sans écrire de données** (mode simulation) :
   ```powershell
-  $json = Get-Content supabase/functions/import-sante/exemple.json -Raw
+  $json = Get-Content supabase/functions/import-sante/exemple.json -Raw -Encoding UTF8
   Invoke-RestMethod -Method Post -Uri "https://kqxjvndgglwonemlksue.supabase.co/functions/v1/import-sante?simulation=1" -Headers @{ "x-cle-sante" = "TA_CLE" } -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($json)) | ConvertTo-Json -Depth 5
   ```
-  Attendu : le 30/11 → `pas` 6001, `kcal_actives` 305.5, entraînement « Musculation ».
+  Attendu : le 30/11 → `pas` 6001, `kcal_actives` 305.5, entraînement « Musculation » ; le 01/12 → « Course à pied ».
+  ⚠️ Garder `-Encoding UTF8` : sans lui, Windows PowerShell 5.1 lit le fichier en Windows-1252 et envoie
+  « Course Ã  pied » (la fonction renvoie alors le texte déjà abîmé).
 
 - [ ] **Construire le raccourci « Life Santé »** (nom exact, utilisé par le bouton Synchroniser) au format
   de `exemple.json`, sur la veille et le jour même, puis l'automatisation « Heure de la journée » à 23 h 30
