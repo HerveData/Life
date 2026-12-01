@@ -15,6 +15,7 @@ import { Travail } from './pages/Travail/Travail'
 
 // Pages avec graphiques (Recharts, ~100 kB) : chargées seulement à l'ouverture.
 const Statistiques = lazy(() => import('./pages/Statistiques/Statistiques').then((m) => ({ default: m.Statistiques })))
+const Progression = lazy(() => import('./pages/SportNutrition/Progression').then((m) => ({ default: m.Progression })))
 
 function Differe({ children }: { children: ReactNode }) {
   return <Suspense fallback={<p className="carte carte-texte">Chargement…</p>}>{children}</Suspense>
@@ -45,6 +46,14 @@ export function App() {
         <Route path="journee/objectifs" element={<GestionObjectifs />} />
         <Route path="journee/objectifs/:id" element={<EditionObjectif />} />
         <Route path="sport" element={<SportNutrition />} />
+        <Route
+          path="sport/progression"
+          element={
+            <Differe>
+              <Progression />
+            </Differe>
+          }
+        />
         <Route path="sante" element={<Sante />} />
         <Route path="travail" element={<Travail />} />
         <Route

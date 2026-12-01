@@ -934,3 +934,163 @@ mark {
   color: var(--texte-2);
   font-weight: 500;
 }
+
+/* ===================================================================
+   Lot 5 — Sport & Nutrition
+   =================================================================== */
+
+.carte {
+  position: relative;
+}
+
+/* Bouton discret dans le coin d'une carte */
+.bouton-coin {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.aide-inline {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texte-2);
+}
+
+.liste-entrainements,
+.muscu-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-entrainements li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 0;
+}
+
+.liste-entrainements li + li,
+.muscu-exercice + .muscu-exercice {
+  border-top: 0.5px solid var(--separateur);
+}
+
+.muscu-exercice {
+  padding: 8px 0 4px;
+}
+
+.muscu-entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.muscu-series {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.muscu-series li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.muscu-numero {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--orange) 16%, transparent);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.muscu-valeur {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.muscu-formulaire,
+.formulaire-cibles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.muscu-chiffres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.jauge + .jauge {
+  margin-top: 12px;
+}
+
+.jauge-texte {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.jauge-valeurs {
+  color: var(--texte-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jauge-valeurs strong {
+  color: var(--texte);
+}
+
+.jauge-pourcent {
+  font-size: 13px;
+}
+
+.jauge-piste {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--piste);
+  overflow: hidden;
+}
+
+.jauge-barre {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.puces-defilantes {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.puce {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--carte);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.puce.actif {
+  background: var(--orange);
+  color: #1c1c1e;
+  font-weight: 600;
+}

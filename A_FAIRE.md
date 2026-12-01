@@ -54,3 +54,14 @@ Aucune action SQL. Déjà déployé.
   1 an), toucher une barre ou une courbe pour voir l'infobulle, ouvrir « Voir les valeurs », et contrôler la
   lisibilité en mode sombre. Les cartes marquées « Exemple » affichent des valeurs fictives tant qu'il n'y a pas
   de vraies données sur la période (normal avant les premiers imports Santé).
+
+## Lot 5 — Sport & Nutrition
+
+- [ ] **Exécuter la migration** `supabase/migrations/20261201170000_sport_nutrition.sql` (SQL Editor → Run).
+  Elle crée le journal de musculation (`muscu_series`) et les objectifs nutritionnels (`objectifs_nutrition`,
+  avec 2 400 kcal / 140 g de protéines / 280 g de glucides / 75 g de lipides au départ).
+  Tant qu'elle n'est pas lancée, l'onglet Sport affiche « migration du lot 5 à exécuter » à la place du journal.
+- [ ] **Ajuster tes objectifs nutritionnels** : onglet Sport → carte Nutrition → icône réglages en haut à droite.
+- [ ] **Valider sur l'iPhone** : saisir quelques séries (bouton « Série identique » pour enchaîner),
+  ouvrir la Progression (icône en haut à droite de l'onglet Sport), vérifier les jauges après un import
+  VirtualFood.

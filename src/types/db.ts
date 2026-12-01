@@ -52,6 +52,24 @@ export interface SanteJour {
   importe_le: string
 }
 
+/** Une série de musculation saisie à la main. */
+export interface MuscuSerie {
+  id: string
+  date: string
+  exercice: string
+  serie: number
+  reps: number
+  charge_kg: number
+}
+
+/** Cibles nutritionnelles quotidiennes. */
+export interface ObjectifsNutrition {
+  kcal: number | null
+  proteines: number | null
+  glucides: number | null
+  lipides: number | null
+}
+
 export interface Entrainement {
   id: string
   date: string

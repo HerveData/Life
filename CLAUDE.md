@@ -88,6 +88,10 @@ Le projet avance par lots (section 8 du cahier des charges). Mets à jour cette 
   - Données d'exemple (`src/lib/exemple.ts`, déterministes) : chaque famille (objectifs, Santé, journal) bascule sur l'exemple si elle n'a aucune vraie donnée sur la période, avec une pastille « Exemple » sur la carte.
   - Bilan hebdomadaire du dimanche : prévu au lot 7.
 - [ ] Lot 5 — Sport & Nutrition
+  - Code terminé et déployé (01/12/2026), à valider sur iPhone. Migration `20261201170000_sport_nutrition.sql` : `muscu_series` (date, exercice, serie, reps, charge_kg), `objectifs_nutrition` (une ligne par compte : kcal, protéines, glucides, lipides ; départ 2400 / 140 / 280 / 75).
+  - Onglet `/sport?date=` : activité du jour (pas, kcal actives), entraînements importés de Santé, journal de musculation (ajout, « série identique », suppression), nutrition du jour avec une jauge par objectif (cibles modifiables dans la carte), graphique calories et protéines sur 7 jours.
+  - `/sport/progression?exercice=` : charge max et volume par séance, deux graphiques séparés (jamais deux axes).
+  - Exemple affiché (avec pastille) si aucune donnée VirtualFood sur 7 jours ou aucune série saisie. Une table absente (migration pas encore lancée) affiche un message au lieu de planter (`estTableManquante`).
 - [ ] Lot 6 — Travail
 - [ ] Lot 7 — Finitions
 
