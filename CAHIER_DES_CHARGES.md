@@ -137,7 +137,7 @@ Règles de l'import :
 - Le sommeil est rattaché au jour du réveil (la nuit du 30 novembre au 1er décembre compte pour le 1er décembre). Les heures de coucher et de lever sont laissées de côté pour l'instant.
 - Coche automatique, faite par la base au moment de l'import :
   - objectif lié aux pas : la valeur prend le total importé, et l'objectif est coché si elle atteint la cible du jour ;
-  - « Séance à la salle » : cochée si le type d'un entraînement du jour contient « Musculation » ;
+  - « Séance à la salle » : cochée si le type d'un entraînement du jour contient « Musculation » ou « Renforcement musculaire » ;
   - « Séance cardio » : cochée si le type d'un entraînement du jour contient course, vélo, marche, elliptique, rameur ou natation ;
   - la comparaison ignore les majuscules ;
   - l'import ne décoche jamais une séance cochée à la main.

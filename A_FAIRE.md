@@ -1,0 +1,47 @@
+# À faire de ton côté
+
+Actions que Claude ne peut pas faire seul (accès à ton compte Supabase, à ton iPhone…).
+Coche chaque case une fois l'action faite. Pour exécuter un fichier SQL : Supabase →
+**SQL Editor** → **New query** → colle **tout** le contenu du fichier → **Run**.
+
+## Lot 3 — Import Santé
+
+- [ ] **Supprimer les données de test du 30/11 et du 01/12** (si ce n'est pas déjà fait).
+  Dans le SQL Editor :
+  ```sql
+  with
+    coches as (delete from public.suivi_objectifs where auto = true and date in ('2026-11-30', '2026-12-01') returning 1),
+    seances as (delete from public.entrainements where date in ('2026-11-30', '2026-12-01') returning 1),
+    jours as (delete from public.sante_jour where date in ('2026-11-30', '2026-12-01') returning 1)
+  select (select count(*) from coches) as coches_auto, (select count(*) from seances) as entrainements,
+         (select count(*) from jours) as jours_sante;
+  ```
+  Les saisies manuelles (`auto = false`), la chose notable, l'humeur et l'énergie ne sont pas touchées.
+
+- [ ] **Exécuter la migration** `supabase/migrations/20261201160000_salle_renforcement.sql`.
+  Elle contient aussi la règle de `20261201150000_categories_entrainements.sql` : inutile d'exécuter cette
+  dernière si ce n'est pas déjà fait. Effet : la salle est cochée pour « Musculation » **ou** « Renforcement
+  musculaire » ; le cardio pour course, vélo, marche, elliptique, rameur, natation.
+
+- [ ] **Redéployer la fonction `import-sante`** (nouveau format « un dictionnaire par mesure »), au choix :
+  - **A (recommandé)** : dans le terminal VS Code, `npx supabase login` (une seule fois), puis :
+    ```powershell
+    npx supabase functions deploy import-sante --project-ref kqxjvndgglwonemlksue --no-verify-jwt --use-api
+    ```
+    Ensuite, Claude pourra redéployer lui-même.
+  - **B** : Supabase → **Edge Functions** → `import-sante` → **Code** → remplace tout par
+    `supabase/functions/import-sante/index.ts` → **Deploy**. Vérifie que **Verify JWT** reste désactivé.
+
+- [ ] **Tester sans écrire de données** (mode simulation) :
+  ```powershell
+  $json = Get-Content supabase/functions/import-sante/exemple.json -Raw
+  Invoke-RestMethod -Method Post -Uri "https://kqxjvndgglwonemlksue.supabase.co/functions/v1/import-sante?simulation=1" -Headers @{ "x-cle-sante" = "TA_CLE" } -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($json)) | ConvertTo-Json -Depth 5
+  ```
+  Attendu : le 30/11 → `pas` 6001, `kcal_actives` 305.5, entraînement « Musculation ».
+
+- [ ] **Construire le raccourci « Life Santé »** (nom exact, utilisé par le bouton Synchroniser) au format
+  de `exemple.json`, sur la veille et le jour même, puis l'automatisation « Heure de la journée » à 23 h 30
+  sans confirmation. URL **sans** `?simulation=1`, en-tête `x-cle-sante`.
+
+- [ ] **Valider le lot 3 sur l'iPhone** : après un vrai import, vérifier l'onglet Santé, le badge cœur bleu
+  sur Pas / Salle / Cardio dans Ma journée, et la carte Santé de l'Accueil.
