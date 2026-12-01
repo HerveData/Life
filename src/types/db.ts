@@ -52,6 +52,23 @@ export interface SanteJour {
   importe_le: string
 }
 
+export type NatureTache = 'tache' | 'controle' | 'rendu'
+export type CategorieTache = 'cours' | 'alternance' | 'projet'
+
+export interface Tache {
+  id: string
+  titre: string
+  nature: NatureTache
+  categorie: CategorieTache
+  /** 1 haute, 2 normale, 3 basse */
+  priorite: 1 | 2 | 3
+  echeance: string | null
+  faite: boolean
+  faite_le: string | null
+  notes: string | null
+  cree_le: string
+}
+
 /** Une série de musculation saisie à la main. */
 export interface MuscuSerie {
   id: string

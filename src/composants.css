@@ -1094,3 +1094,121 @@ mark {
   color: #1c1c1e;
   font-weight: 600;
 }
+
+/* ===================================================================
+   Lot 6 — Travail
+   =================================================================== */
+
+.puces-violet .puce.actif {
+  background: var(--violet);
+  color: #fff;
+}
+
+.bouton-violet {
+  background: var(--violet);
+  color: #fff;
+}
+
+.liste-taches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ligne-tache {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  gap: 4px;
+}
+
+.ligne-tache + .ligne-tache {
+  border-top: 0.5px solid var(--separateur);
+}
+
+.ligne-tache-corps {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 0 4px 6px;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.ligne-tache.faite .ligne-nom {
+  color: var(--texte-2);
+  text-decoration: line-through;
+}
+
+.ligne-tache .ligne-nom {
+  display: flex;
+}
+
+.drapeau {
+  flex: none;
+  color: var(--rouge);
+}
+
+.ligne-detail.proche {
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.ligne-detail.en-retard {
+  color: var(--rouge);
+  font-weight: 500;
+}
+
+/* Compte à rebours « J-3 » */
+.rebours {
+  flex: none;
+  min-width: 52px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--violet);
+  background: color-mix(in srgb, var(--violet) 14%, transparent);
+}
+
+.rebours.proche {
+  color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 16%, transparent);
+}
+
+.rebours.en-retard {
+  color: var(--rouge);
+  background: color-mix(in srgb, var(--rouge) 14%, transparent);
+}
+
+.prochain-controle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ligne-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Le sélecteur de date iOS garde une hauteur correcte */
+.ligne-date input[type='date'] {
+  min-height: 50px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.champ-notes {
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.4;
+}

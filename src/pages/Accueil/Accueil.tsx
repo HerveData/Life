@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { ChartColumn, ChevronRight, CircleCheck, Flame, HeartPulse, ListChecks, LogOut, UserRound } from 'lucide-react'
+import { BriefcaseBusiness, ChartColumn, ChevronRight, CircleCheck, Flame, HeartPulse, ListChecks, LogOut, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { PageHeader } from '../../components/PageHeader'
@@ -8,10 +8,59 @@ import { useAuth } from '../../hooks/useAuth'
 import { useAujourdhui } from '../../hooks/useAujourdhui'
 import { useJournee } from '../../hooks/useJournee'
 import { useDerniereSante } from '../../hooks/useSante'
+import { useTaches } from '../../hooks/useTaches'
+import { compteARebours, estUrgente, libelleEcheance, libelleNature, trierTaches } from '../../lib/travail'
 import { dateLongue, libelleJour, salutation } from '../../lib/dates'
 import { IconeObjectif } from '../../components/IconeObjectif'
 import { formatNombre, serieActuelle } from '../../lib/objectifs'
 import { dureeSommeil } from '../../lib/sante'
+
+/** Prochain contrôle ou rendu, et tâches urgentes. */
+function ResumeTravail({ auj }: { auj: string }) {
+  const { taches, tableManquante } = useTaches()
+  if (tableManquante || !taches) return null
+
+  const prochain = taches
+    .filter((t) => t.nature !== 'tache' && !t.faite && t.echeance && t.echeance >= auj)
+    .sort((a, b) => a.echeance!.localeCompare(b.echeance!))[0]
+  const urgentes = trierTaches(
+    taches.filter((t) => t.nature === 'tache' && estUrgente(t, auj)),
+    auj,
+  )
+
+  return (
+    <Link to="/travail" className="carte carte-lien" style={{ '--accent': 'var(--violet)' } as CSSProperties}>
+      <h2 className="carte-titre">
+        <BriefcaseBusiness size={18} aria-hidden /> Travail
+        <ChevronRight size={18} aria-hidden className="carte-lien-chevron" />
+      </h2>
+      {prochain ? (
+        <div className="prochain-controle">
+          <span className="rebours">{compteARebours(prochain.echeance!, auj)}</span>
+          <span>
+            <span className="ligne-nom">{prochain.titre}</span>
+            <span className="ligne-detail">
+              {' '}
+              · {libelleNature(prochain.nature)} {libelleEcheance(prochain.echeance!, auj).toLowerCase()}
+            </span>
+          </span>
+        </div>
+      ) : (
+        <p className="carte-texte">Aucun contrôle ni rendu à venir.</p>
+      )}
+      {urgentes.length > 0 ? (
+        <ul className="puces">
+          {urgentes.slice(0, 3).map((t) => (
+            <li key={t.id}>{t.titre}</li>
+          ))}
+          {urgentes.length > 3 && <li>+{urgentes.length - 3}</li>}
+        </ul>
+      ) : (
+        <p className="carte-texte">Pas de tâche urgente.</p>
+      )}
+    </Link>
+  )
+}
 
 /** Sommeil, pas et calories de la dernière journée importée. */
 function ResumeSante({ auj }: { auj: string }) {
@@ -113,6 +162,8 @@ export function Accueil() {
       </Link>
 
       <ResumeSante auj={auj} />
+
+      <ResumeTravail auj={auj} />
 
       <Card titre="Séries en cours" icone={Flame} accent="var(--orange)">
         {series.length === 0 ? (

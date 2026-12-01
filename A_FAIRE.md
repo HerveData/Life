@@ -65,3 +65,23 @@ Aucune action SQL. Déjà déployé.
 - [ ] **Valider sur l'iPhone** : saisir quelques séries (bouton « Série identique » pour enchaîner),
   ouvrir la Progression (icône en haut à droite de l'onglet Sport), vérifier les jauges après un import
   VirtualFood.
+
+## Lot 6 — Travail
+
+- [ ] **Exécuter la migration** `supabase/migrations/20261201180000_travail.sql` (SQL Editor → Run).
+  Elle crée la table `taches` (tâches, contrôles et rendus). Tant qu'elle n'est pas lancée, l'onglet Travail
+  affiche « migration du lot 6 à exécuter » et la carte Travail de l'Accueil reste masquée.
+- [ ] **Valider sur l'iPhone** : ajouter un contrôle (bouton + de l'onglet Travail, type « Contrôle »), une tâche
+  urgente et une tâche sans date ; vérifier le compte à rebours, la coche, le filtre par catégorie, la
+  suppression, et la carte Travail de l'Accueil. Vérifier aussi que le sélecteur de date iOS s'affiche bien.
+
+## Récapitulatif des migrations, dans l'ordre
+
+Si tu n'as encore lancé aucune migration depuis le lot 3, exécute dans cet ordre :
+
+1. `20261201160000_salle_renforcement.sql` (inclut la règle de `…150000`)
+2. `20261201170000_sport_nutrition.sql`
+3. `20261201180000_travail.sql`
+
+Chaque fichier ne doit être exécuté **qu'une fois** : relancer `…170000` ou `…180000` renvoie une erreur
+« already exists », sans conséquence.

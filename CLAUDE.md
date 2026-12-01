@@ -93,6 +93,10 @@ Le projet avance par lots (section 8 du cahier des charges). Mets à jour cette 
   - `/sport/progression?exercice=` : charge max et volume par séance, deux graphiques séparés (jamais deux axes).
   - Exemple affiché (avec pastille) si aucune donnée VirtualFood sur 7 jours ou aucune série saisie. Une table absente (migration pas encore lancée) affiche un message au lieu de planter (`estTableManquante`).
 - [ ] Lot 6 — Travail
+  - Code terminé et déployé (01/12/2026), à valider sur iPhone. Migration `20261201180000_travail.sql` : table `taches` (titre, `nature` tache / controle / rendu, `categorie` cours / alternance / projet, `priorite` 1 à 3, `echeance`, `faite`, `faite_le`, `notes`). Un contrôle ou un rendu a forcément une date. Les tâches peuvent être supprimées (contrairement aux objectifs).
+  - Onglet `/travail` : filtre par catégorie, contrôles et rendus à venir avec compte à rebours (J-3, orange à 2 jours ou moins, rouge si dépassé), tâches triées (en retard, priorité, échéance), terminées des 30 derniers jours. Formulaire `/travail/nouveau` et `/travail/:id`. Règles dans `src/lib/travail.ts`.
+  - Accueil : carte Travail (prochain contrôle ou rendu, tâches urgentes : en retard, à 2 jours ou moins, ou priorité haute à 7 jours ou moins).
+  - Pas fait : temps de travail par matière (optionnel dans le cahier des charges).
 - [ ] Lot 7 — Finitions
 
-**Lot en cours : Lot 3.**
+**Lot en cours : validation des lots 3 à 6 sur iPhone (voir `A_FAIRE.md`), puis lot 7.**

@@ -11,6 +11,7 @@ import { Historique } from './pages/MaJournee/Historique'
 import { MaJournee } from './pages/MaJournee/MaJournee'
 import { Sante } from './pages/Sante/Sante'
 import { SportNutrition } from './pages/SportNutrition/SportNutrition'
+import { EditionTache } from './pages/Travail/EditionTache'
 import { Travail } from './pages/Travail/Travail'
 
 // Pages avec graphiques (Recharts, ~100 kB) : chargées seulement à l'ouverture.
@@ -56,6 +57,7 @@ export function App() {
         />
         <Route path="sante" element={<Sante />} />
         <Route path="travail" element={<Travail />} />
+        <Route path="travail/:id" element={<EditionTache />} />
         <Route
           path="stats"
           element={
